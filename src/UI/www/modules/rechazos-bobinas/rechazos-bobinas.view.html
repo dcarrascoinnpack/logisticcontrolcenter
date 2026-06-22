@@ -1,0 +1,211 @@
+<div class="module rechazos-bobinas-module">
+
+    <style>
+        .rechazos-bobinas-module .rechazos-kpi-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .rechazos-bobinas-module .rechazos-kpi-row .kpi-card {
+            min-height: 86px;
+            display: flex;
+            align-items: center;
+            border-radius: 12px;
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 6px 18px rgba(15, 23, 42, .14);
+        }
+
+        .rechazos-bobinas-module .rechazos-kpi-row .total {
+            background: linear-gradient(135deg, #7f1d1d, #dc2626);
+        }
+
+        .rechazos-bobinas-module .rechazos-kpi-row .hoy {
+            background: linear-gradient(135deg, #0f172a, #334155);
+        }
+
+        .rechazos-bobinas-module .rechazos-kpi-row .ultimo {
+            background: linear-gradient(135deg, #1e3a5f, #315b86);
+        }
+
+        .rechazos-bobinas-module .rechazos-kpi-row .operador {
+            background: linear-gradient(135deg, #263447, #4b5d75);
+        }
+
+        .rechazos-bobinas-module .rechazos-kpi-row .kpi-label {
+            color: rgba(255, 255, 255, .82);
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+        }
+
+        .rechazos-bobinas-module .rechazos-kpi-row .kpi-value {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 800;
+            margin-top: 6px;
+        }
+
+        .rechazos-bobinas-module .filters {
+            margin-bottom: 16px;
+        }
+
+        .rechazos-bobinas-module .filters input,
+        .rechazos-bobinas-module .filters select {
+            height: 38px;
+            padding: 8px 10px;
+            border: 1px solid #CBD5E1;
+            border-radius: 8px;
+            background: #FFFFFF;
+            color: #0F172A;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .rechazos-bobinas-module .filters input:focus,
+        .rechazos-bobinas-module .filters select:focus {
+            border-color: #EF4444;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.14);
+            background: #FFF7F7;
+        }
+
+        .rechazos-bobinas-module .table {
+            min-width: 1350px;
+        }
+
+        .rechazos-bobinas-module #tablaRechazos td:nth-child(5) {
+            max-width: 360px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rechazos-bobinas-module #tablaRechazos td:nth-child(10) {
+            max-width: 420px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .rechazos-bobinas-module .badge-danger {
+            display: inline-block;
+            background: #FEE2E2;
+            color: #991B1B;
+            border: 1px solid #FECACA;
+            padding: 4px 8px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 1200px) {
+            .rechazos-bobinas-module .rechazos-kpi-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .rechazos-bobinas-module .rechazos-kpi-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+
+    <div class="module-header">
+        <div class="module-title">
+            🚫 Rechazos de Bobinas
+        </div>
+
+        <div class="module-actions">
+            <button class="btn-secondary" id="btnExportar">📤 Exportar</button>
+            <button class="btn-secondary" id="btnActualizar">🔄 Actualizar</button>
+        </div>
+    </div>
+
+    <div class="rechazos-kpi-row">
+        <div class="kpi-card hoy">
+            <div>
+                <div class="kpi-label">Rechazos Hoy</div>
+                <div class="kpi-value" id="kpiRechazosHoy">--</div>
+            </div>
+        </div>
+
+        <div class="kpi-card total">
+            <div>
+                <div class="kpi-label">Total Rechazos</div>
+                <div class="kpi-value" id="kpiTotalRechazos">--</div>
+            </div>
+        </div>
+
+        <div class="kpi-card ultimo">
+            <div>
+                <div class="kpi-label">Último Lote</div>
+                <div class="kpi-value" id="kpiUltimoLote">--</div>
+            </div>
+        </div>
+
+        <div class="kpi-card operador">
+            <div>
+                <div class="kpi-label">Último Operador</div>
+                <div class="kpi-value" id="kpiUltimoOperador">--</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+
+        <div class="filters">
+            <input type="text" id="filtroFechaDesde" placeholder="📅 Fecha desde">
+            <input type="text" id="filtroFechaHasta" placeholder="📅 Fecha hasta">
+            <input type="text" id="filtroLote" placeholder="📦 Lote">
+
+            <select id="filtroOperador">
+                <option value="">👷 Todos los operadores</option>
+                <option value="Emilio Oñate">Emilio Oñate</option>
+                <option value="Leonardo Hernández">Leonardo Hernández</option>
+                <option value="Claudio Espinoza">Claudio Espinoza</option>
+                <option value="Fernando Ortega">Fernando Ortega</option>
+            </select>
+
+            <button class="btn-primary" id="btnFiltrar">Filtrar</button>
+            <button class="btn-secondary" id="btnLimpiar">Limpiar</button>
+        </div>
+
+        <div class="table-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha Registro</th>
+                        <th>Lote</th>
+                        <th>Código</th>
+                        <th>Producto</th>
+                        <th>Unidad</th>
+                        <th>Cantidad</th>
+                        <th>Ubicación BIN</th>
+                        <th>Operador</th>
+                        <th>Máquina</th>
+                        <th>Motivo Rechazo</th>
+                    </tr>
+                </thead>
+
+                <tbody id="tablaRechazos">
+                    <tr id="loadingRow">
+                        <td colspan="11" class="loading">
+                            ⏳ Cargando rechazos...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="sinDatos" class="empty-state" style="display:none;">
+            📭 No se encontraron rechazos
+        </div>
+
+        <div class="pagination" id="pagination"></div>
+    </div>
+
+</div>

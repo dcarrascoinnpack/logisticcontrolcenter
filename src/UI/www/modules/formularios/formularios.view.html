@@ -1,0 +1,152 @@
+<div class="module formularios-module">
+
+    <div class="module-header">
+        <div>
+            <div class="module-title">📋 Formularios</div>
+            <div style="font-size:13px;color:#64748B;margin-top:4px;">
+                Consulta de formularios operacionales registrados en base de datos
+            </div>
+        </div>
+
+        <div class="module-actions">
+            <button class="btn-secondary" id="btnFormulariosLimpiar">Limpiar filtros</button>
+            <button class="btn-primary" id="btnFormulariosBuscar">Buscar</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card formularios-filter-card">
+            <div class="formularios-filters-grid">
+
+                <div class="form-field">
+                    <label>Formulario</label>
+                    <select id="formularioSeleccionado">
+
+                        <option value="inspeccionesVehiculares">
+                            Inspecciones Vehiculares
+                        </option>
+
+                        <option value="revisionCamionJornada">
+                            Revisión Termino Jornada
+                        </option>
+
+                        <option value="checklistBodegaCajas">
+                            Checklist Bodega Cajas
+                        </option>
+
+                        <option value="revisionBodegaOficinas">
+                            Revisión Bodega Oficinas
+                        </option>
+
+                    </select>
+                </div>
+
+                <div class="form-field">
+                    <label>Fecha desde</label>
+                    <input type="text" id="filtroFechaDesde" placeholder="Seleccionar fecha desde">
+                </div>
+
+                <div class="form-field">
+                    <label>Fecha hasta</label>
+                    <input type="text" id="filtroFechaHasta" placeholder="Seleccionar fecha hasta">
+                </div>
+
+                <div class="form-field">
+                    <label>Patente</label>
+                    <input type="text" id="filtroPatente" placeholder="Ej: ABCD12">
+                </div>
+
+                <div class="form-field">
+                    <label>Conductor</label>
+                    <input type="text" id="filtroConductor" placeholder="Nombre conductor">
+                </div>
+
+                <div class="form-field">
+                    <label>Estado</label>
+                    <select id="filtroEstado">
+                        <option value="">Todos los estados</option>
+                        <option value="guardado">Guardado</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="module-header" style="margin-bottom:12px;">
+            <div>
+                <div class="module-title" style="font-size:18px;">Listado de formularios</div>
+                <div id="formulariosResultadoInfo" style="font-size:12px;color:#64748B;margin-top:4px;">
+                    Sin datos cargados
+                </div>
+            </div>
+
+            <div class="module-actions">
+                <button class="btn-secondary" id="btnFormulariosExportar">Exportar Excel</button>
+            </div>
+        </div>
+
+        <div class="table-container" style="max-height:360px;">
+            <table class="table" id="tablaInspeccionesVehiculares" style="min-width:1100px;">
+                <thead id="formulariosTableHead">
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Patente</th>
+                        <th>Conductor</th>
+                        <th>Responsable</th>
+                        <th>Estado</th>
+                        <th>Ítems</th>
+                        <th>NC</th>
+                        <th>PDF</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyInspeccionesVehiculares">
+                    <tr>
+                        <td colspan="10" style="text-align:center;color:#64748B;padding:20px;">
+                            Presiona Buscar para cargar registros
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card" id="detalleInspeccionCard" style="display:none;">
+        <div class="module-header" style="margin-bottom:12px;">
+            <div>
+                <div class="module-title" style="font-size:18px;">Detalle inspección</div>
+                <div id="detalleInspeccionTitulo" style="font-size:12px;color:#64748B;margin-top:4px;">
+                    Selecciona una inspección
+                </div>
+            </div>
+
+            <div class="module-actions">
+                <button class="btn-secondary" id="btnAbrirPdfDetalle">Abrir PDF</button>
+            </div>
+        </div>
+
+        <div class="table-container" style="max-height:360px;">
+            <table class="table" id="tablaDetalleInspeccion" style="min-width:900px;">
+                <thead>
+                    <tr>
+                        <th style="width:80px;">Ítem</th>
+                        <th>Descripción</th>
+                        <th style="width:100px;">Resultado</th>
+                        <th>Observación</th>
+                    </tr>
+                </thead>
+                <tbody id="tbodyDetalleInspeccion">
+                    <tr>
+                        <td colspan="4" style="text-align:center;color:#64748B;padding:20px;">
+                            Sin detalle seleccionado
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
